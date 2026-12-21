@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="title description">
+  <title id="title">Partner brand placeholder</title>
+  <desc id="description">A sample partner wordmark with a note to replace the image.</desc>
+  <rect width="640" height="300" fill="#e9eeea"/>
+  <path d="M0 254h640M0 267h640" stroke="#cad6d0" stroke-width="1"/>
+  <circle cx="245" cy="132" r="47" fill="none" stroke="#6eaaa1" stroke-width="2"/>
+  <path d="M226 148V115h16c12 0 19 6 19 16s-7 17-19 17h-16zm12-10h4c5 0 8-2 8-7s-3-6-8-6h-4v13z" fill="#142b3b"/>
+  <text x="320" y="128" fill="#142b3b" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4">PARTNER BRAND</text>
+  <text x="320" y="153" fill="#6eaaa1" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="3">IMAGE PLACEHOLDER</text>
+  <text x="320" y="253" text-anchor="middle" fill="#71808a" font-family="Arial,sans-serif" font-size="9" letter-spacing="2">REPLACE WITH PARTNER LOGO OR PROJECT IMAGE</text>
+</svg>

@@ -4,275 +4,334 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#142b3b">
-  <meta name="description" content="SKAi Project Advisory supports construction projects with development management, PMO setup, governance, and project reorganization.">
-  <title>SKAi Project Advisory | Construction Project Advisory</title>
+  <meta name="description" content="SKAi Project Advisory is launching soon. Independent advisory for construction projects: development management, PMO setup, project governance and preconstruction management.">
+  <title>SKAi Project Advisory | Coming Soon</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
   <style>
-    /* ---- index-v1 alignment fixes (layered on top of styles.css) ---- */
+    :root {
+      --navy: #142b3b;
+      --navy-deep: #0d202d;
+      --navy-soft: #213e4f;
+      --teal: #6eaaa1;
+      --teal-dark: #3d827a;
+      --cream: #f6f4ef;
+      --white: #fffefa;
+      --muted: #9fb3bd;
+    }
 
-    /* Header uses the same width as page content so logo/nav line up with the sections */
-    .header-inner { width: min(1180px, calc(100% - 64px)); }
-    .site-header .wordmark {
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      color: var(--cream);
+      background: radial-gradient(ellipse at 70% 30%, var(--navy-soft) 0%, var(--navy) 45%, var(--navy-deep) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Background: architectural blueprint drawing ---- */
+    .bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .bg .grid-minor { stroke: var(--teal); stroke-opacity: 0.07; stroke-width: 1; }
+    .bg .grid-major { stroke: var(--teal); stroke-opacity: 0.14; stroke-width: 1; }
+    .bg .drawing   { fill: none; stroke: var(--teal); stroke-opacity: 0.32; stroke-width: 1.5; stroke-linejoin: round; }
+    .bg .drawing-soft { fill: none; stroke: var(--cream); stroke-opacity: 0.12; stroke-width: 1; }
+    .bg .fill-panel { fill: var(--teal); fill-opacity: 0.06; }
+    .bg .dim { stroke: var(--cream); stroke-opacity: 0.22; stroke-width: 1; }
+    .bg .dim-text { fill: var(--cream); fill-opacity: 0.35; font-family: "DM Sans", sans-serif; font-size: 13px; letter-spacing: 2px; }
+    .bg .sun { fill: var(--teal); fill-opacity: 0.08; }
+    .bg .draw-line { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: draw 4s ease-out forwards; }
+    .bg .draw-line.d2 { animation-delay: 0.8s; }
+    .bg .draw-line.d3 { animation-delay: 1.6s; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    /* Soft vignette so text stays readable over the drawing */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(ellipse at center, rgba(13,32,45,0.15) 0%, rgba(13,32,45,0.75) 75%);
+      pointer-events: none;
+    }
+
+    /* ---- Layout ---- */
+    .page {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: min(1080px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 40px 0 32px;
+    }
+
+    header { display: flex; justify-content: flex-start; }
+
+    .logo-panel {
+      background: var(--cream);
+      border-radius: 6px;
+      padding: 12px 20px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+    .logo-panel img { height: 64px; width: auto; display: block; }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 56px 0;
+      max-width: 760px;
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      flex: 0 0 auto;
-      width: auto;
-      max-width: none;
-      overflow: visible;
+      gap: 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: var(--teal);
+      text-transform: uppercase;
     }
-    .site-header .wordmark-logo {
-      height: 48px;
-      width: auto !important;
-      max-width: 260px;
-      display: block;
-      object-fit: contain;
-      mix-blend-mode: multiply;
+    .eyebrow::before { content: ""; width: 36px; height: 1px; background: var(--teal); }
+
+    h1 {
+      margin-top: 22px;
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 1.02;
+      letter-spacing: -1.5px;
+    }
+    h1 em { font-style: normal; color: var(--teal); }
+
+    .lead {
+      margin-top: 26px;
+      font-size: clamp(17px, 2vw, 20px);
+      line-height: 1.6;
+      color: #d6e0e4;
+      max-width: 600px;
     }
 
-    /* Team portrait images */
-    .avatar-photo { overflow: hidden; padding: 0; }
-    .avatar-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .countdown-note {
+      margin-top: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid rgba(110,170,161,0.45);
+      border-radius: 999px;
+      font-size: 14px;
+      color: var(--cream);
+      background: rgba(13,32,45,0.45);
+    }
+    .pulse {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 0 rgba(110,170,161,0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(110,170,161,0.6); }
+      70%  { box-shadow: 0 0 0 10px rgba(110,170,161,0); }
+      100% { box-shadow: 0 0 0 0 rgba(110,170,161,0); }
+    }
 
-    /* Section markers sit at the top, level with the eyebrow text, not floating at the bottom */
-    .section-heading > .section-marker { align-self: start; }
-    .heading-aside { align-self: end; }
-    .section-heading-main { min-width: 0; }
+    .services {
+      margin-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 26px;
+      list-style: none;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .services li { display: flex; align-items: center; gap: 8px; }
+    .services li::before { content: "—"; color: var(--teal); }
 
-    /* About / intro */
-    .intro-grid { align-items: start; }
-    .intro-copy { max-width: none; min-width: 0; }
-    .intro-bottom { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 44px; row-gap: 34px; margin-top: 40px; align-items: start; }
-    .intro-bottom .intro-lead { grid-column: 1 / -1; max-width: 560px; }
-    .intro-bottom .intro-point { max-width: none; font-size: 14px; line-height: 1.8; padding-top: 18px; border-top: 1px solid var(--teal); }
-    .intro-stamp { top: 0; bottom: auto; }
+    footer.contact {
+      position: relative;
+      z-index: 2;
+      width: min(1080px, calc(100% - 64px));
+      margin: 0 auto;
+      padding: 24px 0 36px;
+      border-top: 1px solid rgba(217,223,220,0.14);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px 32px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer.contact a { color: var(--cream); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s, color .2s; }
+    footer.contact a:hover, footer.contact a:focus-visible { color: var(--teal); border-bottom-color: var(--teal); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    .copyright { font-size: 13px; }
 
-    /* Projects: equal columns, equal image heights, tags pinned to the bottom of each card */
-    .projects-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-    .project-card { display: flex; flex-direction: column; }
-    .project-card .project-art,
-    .project-card-feature .project-art { height: 220px; flex: none; }
-    .project-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; }
-    .project-info .project-tag { margin-top: auto; }
-    .art-blocks { left: 36%; right: 8%; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 4px;
+      background: var(--teal);
+      color: var(--navy-deep) !important;
+      font-weight: 600;
+      border: none !important;
+    }
+    .button:hover, .button:focus-visible { background: #8bc2b9; }
 
-    /* Clients: logos centred in equal cells, JPEG backgrounds blend into the card */
-    .client-logo img { height: 110px; mix-blend-mode: multiply; }
-
-    /* Footer: centre the middle note between left and right items */
-    .footer-bottom { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
-    .footer-bottom > a { justify-self: end; }
-
-    @media (max-width: 900px) {
-      .header-inner { width: min(100% - 44px, 720px); }
-      .intro-grid, .section-heading { grid-template-columns: 150px 1fr; }
-      .section-marker { padding-right: 12px; }
-      .intro-bottom { grid-template-columns: 1fr; row-gap: 24px; }
-      .intro-bottom .intro-lead { max-width: 520px; }
-      .projects-grid { grid-template-columns: 1fr; }
-      .project-card, .project-card-feature { grid-column: auto; display: grid; grid-template-columns: 1.1fr 1fr; }
-      .project-card .project-art, .project-card-feature .project-art { height: auto; min-height: 235px; }
-      .project-info { justify-content: center; }
-      .project-info .project-tag { margin-top: 0; }
+    .notify {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
     }
 
     @media (max-width: 650px) {
-      .header-inner { width: calc(100% - 40px); }
-      .site-header .wordmark-logo { height: 38px; max-width: 190px; }
-      .intro-stamp { top: -10px; right: 0; width: 56px; height: 56px; }
-      .intro-stamp span:first-child { font-size: 15px; }
-      .intro-stamp span:nth-child(2) { display: none; }
-      .intro-bottom .intro-point { font-size: 14px; }
-      .project-card, .project-card-feature { display: flex; }
-      .project-card .project-art, .project-card-feature .project-art { height: 200px; min-height: 0; }
-      .project-info { justify-content: flex-start; }
-      .project-info .project-tag { margin-top: 0; }
-      .footer-bottom { display: flex; }
+      .page, footer.contact { width: calc(100% - 40px); }
+      .page { padding-top: 28px; }
+      .logo-panel img { height: 48px; }
+      main { padding: 40px 0; }
+      .bg .dim-text { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg .draw-line { animation: none; stroke-dashoffset: 0; }
+      .pulse { animation: none; }
     }
   </style>
-  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#home" aria-label="SKAi Project Advisory home">
-        <img class="wordmark-logo" src="images/logo/SKAI.jpeg" alt="SKAi Project Advisory" style="height: 72px; width: auto; max-width: none;">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#projects">Projects</a>
-        <a href="#team">Team</a>
-        <a href="#partners">Partners</a>
-        <a href="#clients">Clients</a>
-        <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-      </nav>
+
+  <!-- Background: blueprint-style construction drawing (building elevations, site grid, dimension lines) -->
+  <svg class="bg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <!-- Site grid -->
+    <g class="grid-minor">
+      <path d="M0 50H1600M0 100H1600M0 150H1600M0 200H1600M0 250H1600M0 300H1600M0 350H1600M0 400H1600M0 450H1600M0 500H1600M0 550H1600M0 600H1600M0 650H1600M0 700H1600M0 750H1600M0 800H1600M0 850H1600M0 900H1600M0 950H1600"/>
+      <path d="M50 0V1000M100 0V1000M150 0V1000M200 0V1000M250 0V1000M300 0V1000M350 0V1000M400 0V1000M450 0V1000M500 0V1000M550 0V1000M600 0V1000M650 0V1000M700 0V1000M750 0V1000M800 0V1000M850 0V1000M900 0V1000M950 0V1000M1000 0V1000M1050 0V1000M1100 0V1000M1150 0V1000M1200 0V1000M1250 0V1000M1300 0V1000M1350 0V1000M1400 0V1000M1450 0V1000M1500 0V1000M1550 0V1000"/>
+    </g>
+    <g class="grid-major">
+      <path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+    </g>
+
+    <!-- Sun / daylight disc -->
+    <circle class="sun" cx="1290" cy="200" r="120"/>
+    <circle class="drawing-soft" cx="1290" cy="200" r="150"/>
+
+    <!-- Tower crane (right) -->
+    <g class="drawing">
+      <path class="draw-line" d="M1180 1000V260H1190V1000"/>
+      <path class="draw-line" d="M1190 260H1500"/>
+      <path class="draw-line" d="M1180 260L1290 300L1500 260"/>
+      <path class="draw-line" d="M1150 260L1190 260M1200 300L1200 360"/>
+      <path class="draw-line d2" d="M1470 260V310L1490 310V260"/>
+      <path class="draw-line d2" d="M1260 260V330M1320 260V330"/>
+      <path class="draw-line" d="M1190 300L1200 260M1190 340L1200 300M1190 380L1200 340M1190 420L1200 380M1190 460L1200 420"/>
+      <path class="draw-line" d="M1190 260L1150 1000M1190 260L1400 1000"/>
+    </g>
+
+    <!-- Building elevations (mid-ground) -->
+    <g class="drawing">
+      <!-- Tall tower -->
+      <path class="fill-panel" d="M700 1000V380H880V1000Z"/>
+      <path class="draw-line" d="M700 1000V380H880V1000"/>
+      <path class="draw-line d2" d="M700 380L790 300L880 380"/>
+      <path class="drawing-soft" d="M720 420H860M720 480H860M720 540H860M720 600H860M720 660H860M720 720H860M720 780H860M720 840H860M720 900H860M720 960H860"/>
+      <path class="drawing-soft" d="M740 380V1000M760 380V1000M820 380V1000M840 380V1000"/>
+
+      <!-- Mid-rise block -->
+      <path class="draw-line d2" d="M900 1000V560H1060V1000"/>
+      <path class="draw-line d2" d="M900 560H1060"/>
+      <path class="drawing-soft" d="M920 600H1040M920 660H1040M920 720H1040M920 780H1040M920 840H1040M920 900H1040M920 960H1040"/>
+      <path class="drawing-soft" d="M955 560V1000M1005 560V1000"/>
+
+      <!-- Low block with stepped roof -->
+      <path class="draw-line d3" d="M480 1000V700H600V620H700V1000"/>
+      <path class="drawing-soft" d="M500 740H580M500 800H580M500 860H580M500 920H580M500 970H580"/>
+    </g>
+
+    <!-- Ground line and dimension lines -->
+    <g class="dim">
+      <path d="M0 1000H1600"/>
+      <path d="M700 1040H880M700 1034V1046M880 1034V1046"/>
+      <path d="M1190 1040H1400M1190 1034V1046M1400 1034V1046"/>
+      <path d="M200 120H500M200 114V126M500 114V126"/>
+    </g>
+    <g class="dim-text">
+      <text x="745" y="1034">12.00 m</text>
+      <text x="1240" y="1034">18.50 m</text>
+      <text x="210" y="108">SITE PLAN · 1:500</text>
+    </g>
+  </svg>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="page">
+    <header>
+      <div class="logo-panel">
+        <img src="images/logo/SKAI.jpeg" alt="SKAi Project Advisory">
+      </div>
+    </header>
+
+    <main>
+      <p class="eyebrow">Project Advisory</p>
+      <h1>Coming <em>soon.</em></h1>
+      <p class="lead">
+        We are building our new website
+      </p>
+
+      <div class="countdown-note" role="status">
+        <span class="pulse" aria-hidden="true"></span>
+        Our site is under construction. Thank you for your patience.
+      </div>
+
+      <ul class="services" aria-label="Our services">
+        <li>Development Management</li>
+        <li>PMO Setup</li>
+        <li>Project Governance</li>
+        <li>Preconstruction Management</li>
+      </ul>
+
+      <div class="notify">
+        <a class="button" href="mailto:Anish.a@skaiprojects.com?subject=Project%20advisory%20enquiry">
+          Start a conversation <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="contact">
+    <div class="contact-links">
+      <a href="mailto:Anish.a@skaiprojects.com">Anish.a@skaiprojects.com</a>
+      <a href="tel:+917028632290">+91 7028632290</a>
+      <a href="tel:+917028632292">+91 7506228510</a>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero section" id="home" aria-labelledby="hero-title">
-      <div class="hero-grid"></div>
-      <div class="container hero-content">
-        <p class="eyebrow light-eyebrow"><span></span> CONSTRUCTION PROJECT ADVISORY</p>
-        <h1 id="hero-title">Build with<br><em>clarity.</em> Deliver<br>with confidence.</h1>
-        <p class="hero-copy">Independent advisory for complex construction projects—from early development through delivery, governance, and beyond.</p>
-        <div class="hero-actions">
-          <a class="button button-teal" href="#contact">Let’s talk about your project <span aria-hidden="true">↗</span></a>
-          <a class="text-link light-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-note"><span class="note-line"></span><span>Development Management · PMO · Project Governance . Preconstruction Management</span></div>
-      </div>
-      <div class="hero-side-label" aria-hidden="true">SKAi PROJECT ADVISORY LLP</div>
-      <a class="scroll-cue" href="#about" aria-label="Scroll to About"><span></span> SCROLL TO EXPLORE</a>
-    </section>
-
-    <section class="section intro-section" id="about" aria-labelledby="about-title">
-      <div class="container intro-grid">
-        <div class="section-marker"><span>01</span><span class="marker-rule"></span><span>ABOUT</span></div>
-        <div class="intro-copy">
-          <p class="eyebrow">A CLEARER WAY FORWARD</p>
-          <h2 id="about-title">The right structure.<br><em>The right decisions.</em></h2>
-          <div class="intro-bottom">
-            <p class="large-copy intro-lead">SKAi Project Advisory partners with owners, developers, and delivery teams to bring focus, structure and control to construction projects</p>
-            <p class="large-copy intro-point">About SKAi: SKAi brings together diverse perspectives across development, design, construction and project management with a shared belief: better project outcomes begin with better decisions. We connect the strategic objectives of a development with the practical realities of its delivery, helping clients navigate complexities with clarity.</p>
-            <p class="large-copy intro-point">Our approach: We work alongside client teams, understanding their business priorities, identifying gaps and developing practical systems suited to their needs. Our focus is on building internal capability, partnerships, strengthening accountability and enabling timely, informed decisions.</p>
-            <p class="large-copy intro-point">What makes us different: We combine an independent perspective with hands-on industry experience. Rather than applying a standard management model, we tailor our involvement to the project, the organisation and its stage of development.</p>
-          </div>
-        </div>
-        <div class="intro-stamp" aria-hidden="true"><span>SKAi</span><span>PROJECT<br>ADVISORY</span><i></i></div>
-      </div>
-    </section>
-
-    <section class="section services-section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-marker"><span>02</span><span class="marker-rule"></span><span>WHAT WE DO</span></div>
-          <div class="section-heading-main"><p class="eyebrow">PRACTICAL ADVISORY, BUILT AROUND YOUR PROJECT</p><h2 id="services-title">Make complexity<br><em>manageable.</em></h2></div>
-          <p class="heading-aside">Services shaped around the needs of your project, team, and stakeholders.</p>
-        </div>
-        <div class="services-grid">
-          <article class="service-card"><span class="service-number">01</span><div class="service-icon" aria-hidden="true">↗</div><h3>Development<br>Management</h3><p>Placeholder: describe how SKAi supports projects from development planning through delivery.</p><a href="#contact" aria-label="Discuss Development Management">Discuss this service <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="service-number">02</span><div class="service-icon" aria-hidden="true">⌘</div><h3>PMO<br>Setup</h3><p>Placeholder: add details about establishing a project management office and delivery controls.</p><a href="#contact" aria-label="Discuss PMO Setup">Discuss this service <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="service-number">03</span><div class="service-icon" aria-hidden="true">◎</div><h3>Project<br>Governance</h3><p>Placeholder: outline the governance frameworks, reporting, and decision support you provide.</p><a href="#contact" aria-label="Discuss Project Governance">Discuss this service <span aria-hidden="true">↗</span></a></article>
-          <article class="service-card"><span class="service-number">04</span><div class="service-icon" aria-hidden="true">⤴</div><h3>Pre Construction Management</h3><p>Placeholder: explain how SKAi helps realign construction project teams and structures.</p><a href="#contact" aria-label="Discuss Project Reorganization">Discuss this service <span aria-hidden="true">↗</span></a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section projects-section" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-heading projects-heading">
-          <div class="section-marker"><span>03</span><span class="marker-rule"></span><span>SELECTED WORK</span></div>
-          <div class="section-heading-main"><p class="eyebrow">PROJECTS & EXPERIENCE</p><h2 id="projects-title">Work that moves<br><em>things forward.</em></h2></div>
-          <p class="heading-aside">Project stories and case studies will be added here.</p>
-        </div>
-        <div class="projects-grid">
-		
-		<article class="project-card project-card-feature"><div class="project-art art-one"><span class="art-sun"></span><span class="art-building"></span><span class="art-caption">PROJECT IMAGE<br>PLACEHOLDER</span></div><div class="project-info"><span class="placeholder-label">CASE STUDY PLACEHOLDER</span><h3>Mayavan | Infinity Group</h3><p><strong>Location:</strong> Vrindavan, Uttar Pradesh<br><strong>Service:</strong> Development Management<br><strong>Description:</strong> Advisory support for a 120-acre integrated development, with a focus on aligning development priorities, design coordination and delivery planning.</p><span class="project-tag">Development Management</span></div></article>
-
-		<article class="project-card project-card-feature"><div class="project-art art-one"><span class="art-sun"></span><span class="art-building"></span><span class="art-caption">PROJECT IMAGE<br>PLACEHOLDER</span></div><div class="project-info"><span class="placeholder-label">CASE STUDY PLACEHOLDER</span><h3>Sainath Estella | Sainath Developers</h3><p><strong>Location:</strong> Mulund, Mumbai<br><strong>Service:</strong> Project Reorganization<br><strong>Description:</strong> Supporting a redevelopment project through structured design management, clearer review and approval processes, and strengthening</p><span class="project-tag">Project Reorganization</span></div></article>
-		
-		
-		<article class="project-card"><div class="project-art art-three"><span class="art-blocks"></span><span class="art-caption">PROJECT IMAGE<br>PLACEHOLDER</span></div><div class="project-info"><span class="placeholder-label">CASE STUDY PLACEHOLDER</span><h3>Project profile coming soon</h3><p>Add project name, location, and a brief description here.</p><span class="project-tag">Project Reorganization</span></div></article>
-       
-	   </div>
-      </div>
-    </section>
-
-    <section class="section team-section" id="team" aria-labelledby="team-title">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-marker"><span>04</span><span class="marker-rule"></span><span>OUR PEOPLE</span></div>
-          <div class="section-heading-main"><p class="eyebrow">THE PEOPLE BEHIND THE PROJECT</p><h2 id="team-title">Good work is<br><em>a team effort.</em></h2></div>
-          <p class="heading-aside">Our team brings together complementary expertise and a shared commitment to better project delivery. We value independent thinking, collaboration and practical solutions grounded in industry experience</p>
-        </div>
-        <div class="team-grid">
-          
-          <article class="team-card"><div class="avatar avatar-c avatar-photo"><img src="images/Team/ShashidharKaramballi.jpeg" alt="ShashidharKaramballi"></div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Shashidhar Karamballi</h3><p class="team-title">Leader</p><p class="team-bio">Shashidhar Karamballi</p></article>
-          
-          <article class="team-card"><div class="avatar avatar-c avatar-photo"><img src="images/Team/Abhishek Laddha.png" alt="Abhishek Laddha"></div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Abhishek Laddha</h3><p class="team-title">Leader</p><p class="team-bio">Abhishek Laddha</p></article>
-          
-
-          <article class="team-card"><div class="avatar avatar-c avatar-photo"><img src="images/Team/NehaKasliwal.jpeg" alt="Neha Kasliwal"></div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Neha Kasliwal</h3><p class="team-title">Leader</p><p class="team-bio">An architect with over 18 years of multidisciplinary experience, Neha specialises in design management, development advisory and organisational transformation. She combines creative thinking with an analytical approach to integrate design, people and processes, enabling informed decisions and better project outcomes</p></article>
-          
-          <article class="team-card"><div class="avatar avatar-d" role="img" aria-label="Placeholder portrait D">D</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Prajakta Bhilare</h3><p class="team-title">Governance Advisor</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-          <article class="team-card"><div class="avatar avatar-e" role="img" aria-label="Placeholder portrait E">E</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Sowmya Ayyagari</h3><p class="team-title">Project Director</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-          <article class="team-card"><div class="avatar avatar-f" role="img" aria-label="Placeholder portrait F">F</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Kasturi Bhattacharya</h3><p class="team-title">Senior Project Advisor</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-          <article class="team-card"><div class="avatar avatar-g" role="img" aria-label="Placeholder portrait G">G</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Saran TS</h3><p class="team-title">Commercial Advisor</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-          <article class="team-card"><div class="avatar avatar-h" role="img" aria-label="Placeholder portrait H">H</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Anish Anand</h3><p class="team-title">Project Coordinator</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-         
-          <article class="team-card"><div class="avatar avatar-h" role="img" aria-label="Placeholder portrait H">I</div><p class="placeholder-label">SAMPLE PROFILE</p><h3>Yukta Patil</h3><p class="team-title">Project Coordinator</p><p class="team-bio">Brief professional bio placeholder. Add experience and areas of expertise.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section partners-section" id="partners" aria-labelledby="partners-title">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-marker"><span>05</span><span class="marker-rule"></span><span>OUR NETWORK</span></div>
-          <div class="section-heading-main"><p class="eyebrow">PARTNERS & ASSOCIATES</p><h2 id="partners-title">Better together.</h2></div>
-          <p class="heading-aside">A trusted network brings the right expertise to every project.</p>
-        </div>
-        <div class="partner-card">
-          <div class="partner-image-wrap"><img src="assets/partner-placeholder.svg" alt="Placeholder partner brand image"></div>
-          <div class="partner-content"><span class="placeholder-label">PARTNER PROFILE PLACEHOLDER</span><h3>Partner or associate brand name</h3><p>Replace this sample profile with your partner’s brand, image, and a short introduction describing how you work together.</p><a class="text-link" href="#contact">Explore a partnership <span aria-hidden="true">↗</span></a></div>
-          <div class="partner-index" aria-hidden="true">01</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section clients-section" id="clients" aria-labelledby="clients-title">
-      <div class="container">
-        <div class="section-heading">
-          <div class="section-marker"><span>06</span><span class="marker-rule"></span><span>OUR CLIENTS</span></div>
-          <div class="section-heading-main"><p class="eyebrow">TRUSTED PROJECT PARTNERSHIPS</p><h2 id="clients-title">Built on<br><em>good work.</em></h2></div>
-          <p class="heading-aside">A selection of clients who work with SKAi.</p>
-        </div>
-        <div class="client-logos" aria-label="Selected clients">
-          <div class="client-logo client-logo-infinity">
-            <img src="images/logo/InfinityGroup.jpeg" alt="Infinity Group">
-          </div>
-          <div class="client-logo client-logo-sainath">
-            <img src="images/logo/SainathDevelopers.jpeg" alt="Sainath Developers">
-          </div>
-          <div class="client-logo client-logo-tatamd">
-            <img src="images/logo/TataMD.jpg" alt="Tata MD">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="contact-grid"></div>
-      <div class="container contact-content">
-        <div class="section-marker light-marker"><span>07</span><span class="marker-rule"></span><span>START A CONVERSATION</span></div>
-        <div class="contact-layout">
-          <div><p class="eyebrow light-eyebrow">LET’S TALK</p><h2 id="contact-title">Have a project<br>in <em>mind?</em></h2><p class="contact-lead">Tell us what you’re working on. We’d be glad to hear from you.</p></div>
-          <div class="contact-details">
-            <div class="contact-detail"><span class="detail-label">EMAIL</span><a href="mailto:info@skaiprojects.com">info@skaiprojects.com <span aria-hidden="true">↗</span></a></div>
-            <div class="contact-detail"><span class="detail-label">PHONE</span><a href="tel:+917028632290">+91 70286 32290 <span aria-hidden="true">↗</span></a><a href="tel:+917028632292">+91 70286 32292 <span aria-hidden="true">↗</span></a></div>
-            <a class="button button-teal contact-button" href="mailto:info@skaiprojects.com?subject=Project%20advisory%20enquiry">Discuss a project <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-main">
-      <a class="wordmark footer-wordmark" href="#home" aria-label="SKAi Project Advisory home"><span class="wordmark-symbol" aria-hidden="true">S</span><span class="wordmark-text">SKAi <span>PROJECT ADVISORY</span></span></a>
-      <p>Thoughtful advisory.<br>Better project outcomes.</p>
-      <div class="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#team">Team</a><a href="#partners">Partners</a><a href="#clients">Clients</a><a href="#contact">Contact</a></div>
-    </div>
-    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> SKAi Project Advisory</span><span>Built for better project delivery.</span><a href="#home">Back to top ↑</a></div>
+    <span class="copyright">© <span id="current-year">2026</span> SKAi Project Advisory LLP</span>
   </footer>
+
+  <script>
+    document.getElementById("current-year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
